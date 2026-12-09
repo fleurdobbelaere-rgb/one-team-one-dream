@@ -1,5 +1,5 @@
 # Project brief
-
+Written by Jildert,Anaïs
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -30,7 +30,7 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [One Team One Dream's court booking] helps [recreational padel players] to [reserve a court for one hour], so that [that the club knows in advance which courts are taken].
+- **The promise:**  [One Team One Dream's court booking] helps [recreational padel players] to [reserve a court for one hour], so that [that the club knows in advance which courts are taken].
 - **Who runs it:** One Team One Dream, a made-up padel club with six courts. One club manager runs the courts and the bookings.
 - **What it offers:** Six padel courts that players rent per hour. The courts differ in their facilities: some are covered. The club also lends rackets.
 - **Real or made up:** Made up. The club, its courts, its prices and all bookings are test data.
