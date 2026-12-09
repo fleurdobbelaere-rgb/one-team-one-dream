@@ -57,7 +57,7 @@ count them at two events.
 
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
-|paquito padel(https://www.paquitopadel.club)| 30 November 2026 | Pictures of courts and padel players in action make visitors want to play themselves, and so to book. |
+|paquito padel(https://www.paquitopadel.club)| 30 November 2026 | Pictures of courts and padel players in action make users want to play themselves, and so to book. |
 |tennisclub duinbergen(https://tennisclubduinbergen.be/terreininformatie/)|30 November 2026|The website is dull. Everything is clearly stated, but the layout is not very attractive, so we want to make ours more fun and more beautiful.|
 
 
