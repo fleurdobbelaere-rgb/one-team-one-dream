@@ -49,7 +49,7 @@ first task: reserve a seat at an event.
 | Design and accessibility | Anaïs | Jildert |
 | Research and testing | Anaïs | Jildert |
 
-- **How we share the roles:** TODO: "As the course's default for our team size": six members, each with one role, in three pairs (the transactional task with releases, design and accessibility with research and testing, the informational task with the content model).
+- **How we share the roles:**: "As the course's default for our team size": six members, each with one role, in three pairs (the transactional task with releases, design and accessibility with research and testing, the informational task with the content model).
 
 ## How we communicate
 
