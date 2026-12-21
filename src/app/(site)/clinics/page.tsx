@@ -29,14 +29,13 @@ export default async function ClinicsPage() {
 
   return (
     <div className="pb-6">
-      <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
-        image={imageFrom(picture)}
-      />
+<PageTitle
+  title="Sports courts"
+  image={imageFrom(picture)}
+/>
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
+          <p className="font-heading text-xl font-extrabold">Sports courts will be available for booking soon.</p>
           <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
         </Notice>
       ) : (
