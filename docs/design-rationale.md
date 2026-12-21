@@ -1,153 +1,118 @@
-For teams; a learner working alone can delete this file.
 
 # Design rationale
 
-Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
-they know what each choice protects.
+Written by: Anaïs
 
-**How to fill in this file**
+Team 7 – One Team One Dream
+Team code: T07-ZJ29
 
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
+Our website is designed to make finding and booking a padel court simple, accessible and efficient. The main design objective is to help users complete their reservation with as little effort and confusion as possible.
 
-Write under the title who wrote this document, by first name or GitHub username.
+This document describes our current design choices and the planned improvements for Hand-in 2.
 
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
+- **Our sketches:** ![Phone and laptop design sketches](design-sketches.png)
+- **What we changed between them:** Our proposed design prioritises the booking process. The home page introduces the platform and provides a clear booking button. The court overview presents the information users need to compare courts, while the court detail page combines court information, availability and the booking form. On smaller screens, the content will be arranged vertically to make navigation and interaction easier.
 
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
+Our website uses a centralised colour palette defined through CSS custom properties in src/app/(site)/globals.css.
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Ink – #001c54 | Main text, headings, borders and primary buttons |
+| Soft ink – #46597a | Secondary text and supporting information |
+| Canvas – #ffffff | Main page background and text on dark buttons |
+| Line – #cdd5e4 | Subtle borders and separators |
+| Link and focus – #0d51d7 | Links and keyboard focus indicators |
+| Blue tint – #eaf0fd | Secondary backgrounds and information notices |
+| Mint – #33dfc8 | Brand accents and success indicators |
+| Mint tint – #b5ebe4 | Text selection and decorative accents |
+| Mint wash – #e4fbf8 | Light backgrounds and success notices |
+| Purple – #705bfe | Decorative image and card accents |
+| Purple tint – #ccc2ff | Secondary purple accents |
+| Purple wash – #f1eeff | Light purple backgrounds |
+| Coral – #ff6868 | Decorative accents and error indicators |
+| Coral tint – #ffb5b5 | Secondary coral accents |
+| Coral wash – #fff0f0 | Error message backgrounds |
+| Yellow – #ffcf11 | Warning indicators and decorative accents |
+| Yellow tint – #ffeeac | Warning labels and highlights |
+| Yellow wash – #fff9df | Warning message backgrounds |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| #001c54 | #ffffff | 16.23:1 | WCAG relative luminance calculation |
+| #001c54 | #e4fbf8 | 15.03:1 | WCAG relative luminance calculation |
+| #ffffff | #001c54 | 16.23:1 | WCAG relative luminance calculation |
+| #001c54 | #fff9df | 15.35:1 | WCAG relative luminance calculation |
+| #46597a | #ffffff | 7.07:1 | WCAG relative luminance calculation |
+| #0d51d7 | #ffffff | 6.61:1 | WCAG relative luminance calculation |
+| #001c54 | #fff0f0 | 14.66:1 | WCAG relative luminance calculation |
+| #001c54 | #eaf0fd | 14.20:1 | WCAG relative luminance calculation |
+| #001c54 | #ffeeac | 13.97:1 | WCAG relative luminance calculation |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+All measured colour combinations exceed the WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text.
+
+- **Our fonts and sizes:** We use Hanken Grotesk for headings and body text, with system-ui and sans-serif as fallback fonts. Assuming a root font size of 16 px, small text is 14 px, body text is 17 px, large text is 20 px, and smaller heading sizes are 24 px and 30 px. Larger heading tokens scale responsively between 34 and 48 px, and between 42 and 72 px. Headings use a font weight of 850, while the main heading uses a weight of 900. Body text has a line height of 1.65, and reading width is limited to 68 characters.
+
+- **Why these colours and fonts fit our users:** The combination of dark navy, light backgrounds and bright accents creates an energetic and approachable appearance suitable for a sports booking platform. Hanken Grotesk provides a modern and readable visual identity. Bold headings and prominent buttons help users identify important information and booking actions quickly. We use underlined links, visible keyboard focus indicators and written status messages so that colour is not the only way information is communicated.
+
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
+The following table describes our intended responsive layout. Both screen widths will be verified on the live website.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | The heading, introduction, booking button and image are arranged vertically. | The text and booking button appear next to the main image. |
+| Padel courts | Courts are displayed in a vertical list. Price and coverage filters remain easy to access. | Users can compare courts in a wider layout with clearly visible filtering options. |
+| Court details | Court information, facilities, time slots and the booking form are arranged vertically. | Court information and booking options use the available screen width while maintaining a clear reading order. |
+| Facility details | The facility description is followed by a list of associated courts. | The facility information and associated courts are presented in a wider content area. |
+| About | Text is presented in a single readable column. | Text uses a comfortable reading width with additional surrounding space. |
+| Contact | Contact information is presented in a simple vertical layout. | Contact information is displayed in a wider, clearly structured content area. |
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | We display a message when courts are not yet available for booking. We plan to show availability and booking confirmation throughout the reservation process. | Home, Padel courts, Court details, Confirmation |
+| Error prevention | The planned booking form will validate required information and prevent reservations for unavailable time slots. | Booking form |
+| Fitts's Law | We use large and clearly visible buttons for the most important actions. | Book a court button on the home page |
+| Signifiers | Buttons have a distinct appearance, and navigation links use descriptive text. | Navigation menu, booking buttons |
+| Consistency | We use consistent colours, typography, navigation labels and button styles across the website. | All pages |
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
+**Form:** Padel court booking form, located on the court detail page.
 
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+The table describes the intended behaviour of the booking form. Each state must be verified before the final version of this document is submitted.
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | The user selects a time slot and enters a name and email address. Racket rental and additional notes are optional. |
+| Pending | The interface indicates that the reservation is being processed and discourages repeated submission. |
+| Invalid | The user receives a clear error message explaining which information is missing or incorrect. |
+| Full | The user is informed that the selected time slot is no longer available and is asked to select another slot. |
+| Failed | The user receives an error message explaining that the reservation could not be completed and can try again. |
+| Repeated | The system prevents the same request from creating an unintended duplicate reservation. |
+| Saved | The user receives a confirmation indicating that the reservation has been successfully saved. |
+
+**Form:** Court filtering form, located on the Padel courts page.
+
+| State | What the user sees |
+| --- | --- |
+| Empty | All available courts are displayed before the user selects filtering criteria. |
+| Pending | The court list updates according to the selected criteria. A loading indicator is shown if needed. |
+| Invalid | Invalid price criteria are prevented or explained to the user. |
+| Full | Not applicable because filtering does not reserve a court. If no courts match, the user sees an empty-results message. |
+| Failed | If the court list cannot be loaded, the user receives an error message. |
+| Repeated | Applying the same filters again does not create duplicate records or reservations. |
+| Saved | Not applicable because filtering does not save a booking. The matching courts are displayed. |
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
+- **What differs from the starter:** We changed the website name to One Team One Dream, rewrote the main page content, renamed the navigation label to Padel courts and introduced the Book a court call-to-action. We are adapting the content model and booking process to padel court reservations, including price, coverage, facilities and racket rental. We also plan to replace the original bicycle images and icon with padel-related visuals.
 
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What we kept from the starter, and why it fits our users:** We kept the existing navigation structure, prominent hero section, readable typography, clear buttons and booking framework. These elements provide a familiar and accessible starting point for users who want to find and reserve a court quickly.
