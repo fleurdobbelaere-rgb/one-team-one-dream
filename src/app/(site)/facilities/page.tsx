@@ -36,7 +36,11 @@ export default async function FacilitiesPage() {
         <div className="grid gap-block sm:grid-cols-2 lg:grid-cols-3">
           {facilities.map((facility) => (
             <article key={facility.id} className="framed grid content-start gap-3 p-6">
-              <h2 className="text-xl">{facility.name}</h2>
+<h2 className="text-xl">
+  <Link href={`/facilities/${facility.slug}`}>
+    {facility.name}
+  </Link>
+</h2>
               <p>{facility.description}</p>
             </article>
           ))}

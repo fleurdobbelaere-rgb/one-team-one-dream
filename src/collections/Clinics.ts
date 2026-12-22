@@ -61,6 +61,15 @@ export const Clinics: CollectionConfig = {
         description: 'Select this if the padel court is covered.',
       },
     },
+    {
+  name: 'facilities',
+  type: 'relationship',
+  relationTo: 'facilities',
+  hasMany: true,
+  admin: {
+    description: 'Select the facilities available at this padel court.',
+  },
+},
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {
