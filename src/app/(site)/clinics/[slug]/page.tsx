@@ -7,6 +7,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -79,6 +80,20 @@ export default async function ClinicPage({ params }: Props) {
     placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
+    const facilityIds = (clinic.facilities ?? []).map(
+    (facility) => typeof facility === 'number' ? facility : facility.id
+  )
+
+  const facilities = facilityIds.length === 0 ? [] : (
+    await payload.find({
+      collection: 'facilities',
+      where: { id: { in: facilityIds } },
+      sort: 'name',
+      depth: 0,
+      limit: 100,
+      overrideAccess: false,
+    })
+  ).docs
 
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
@@ -115,14 +130,10 @@ export default async function ClinicPage({ params }: Props) {
                 </dd>
               </>
             )}
-            {clinic.covered != null && (
-              <>
-                <dt className="text-ink-soft">Court type</dt>
-                <dd className="font-semibold">
-                  {clinic.covered ? 'Covered' : 'Outdoor'}
-                </dd>
-              </>
-            )}
+<dt className="text-ink-soft">Court type</dt>
+<dd className="font-semibold">
+  {clinic.covered ? 'Covered' : 'Outdoor'}
+</dd>
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
@@ -137,6 +148,29 @@ export default async function ClinicPage({ params }: Props) {
             <h2 id="about" className="text-2xl">About the clinic</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
+
+          <section aria-labelledby="facilities" className="grid gap-3">
+            <h2 id="facilities" className="text-2xl">Facilities</h2>
+
+            {facilities.length === 0 ? (
+              <p>No facilities have been listed for this court yet.</p>
+            ) : (
+              <ul className="grid gap-3">
+                {facilities.map((facility) => (
+                  <li key={facility.id} className="framed p-4">
+                    <Link
+                      href={`/facilities/${facility.slug}`}
+                      className="font-semibold"
+                    >
+                      {facility.name}
+                    </Link>
+                    <p className="mt-2">{facility.description}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
             <h2 id="book" className="text-2xl">Book a time slot</h2>

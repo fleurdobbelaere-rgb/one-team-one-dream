@@ -25,5 +25,11 @@ export const Facilities: CollectionConfig = {
       type: 'textarea',
       required: true,
     },
+    {
+      name: 'courts',
+      type: 'join',
+      collection: 'clinics',
+      on: 'facilities',
+    },
   ],
 }
