@@ -147,8 +147,7 @@ export const PAGES = [
       { heading: 'What the booking form saves' },
       {
         paragraph:
-          'When you book a time slot, the site saves your name, your e-mail address, the time slot you chose and your note, if you wrote one. It saves them to hold your place.',
-      },
+'When you book a time slot, the site saves your name, your e-mail address, the time slot you chose, the number of rackets you wish to rent (if provided), and your note (if provided). It saves this information to manage your booking and racket rental.',      },
       { heading: 'Who can see it' },
       {
         paragraph:

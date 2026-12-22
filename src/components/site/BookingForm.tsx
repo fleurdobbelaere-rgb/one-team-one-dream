@@ -136,7 +136,29 @@ export function BookingForm(props: BookingFormProps) {
           <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
         </div>
-
+<div className="grid gap-2">
+  <Label htmlFor="racketRental">
+    Number of rackets to rent <span className="font-normal text-ink-soft">(optional)</span>
+  </Label>
+  <p id="racketRental-hint" className="text-ink-soft">
+    Choose between 0 and 4 rackets.
+  </p>
+  <Input
+    id="racketRental"
+    name="racketRental"
+    type="number"
+    min={0}
+    max={4}
+    step={1}
+    defaultValue={values.racketRental ?? ''}
+    className="scroll-mt-16"
+    {...problem('racketRental')}
+    aria-describedby={errors.racketRental ? 'racketRental-hint racketRental-error' : 'racketRental-hint'}
+  />
+  {errors.racketRental && (
+    <FieldError id="racketRental-error">{errors.racketRental}</FieldError>
+  )}
+</div>
         <div className="grid gap-2">
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
