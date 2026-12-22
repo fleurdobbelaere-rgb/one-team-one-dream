@@ -46,7 +46,21 @@ export const Clinics: CollectionConfig = {
       },
     },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-
+    {
+      name: 'price',
+      type: 'number',
+      min: 0,
+      admin: {
+        description: 'Price per booking in euros.',
+      },
+    },
+    {
+      name: 'covered',
+      type: 'checkbox',
+      admin: {
+        description: 'Select this if the padel court is covered.',
+      },
+    },
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {

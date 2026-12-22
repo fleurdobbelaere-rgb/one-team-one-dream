@@ -1,0 +1,13 @@
+import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TABLE "clinics" ADD COLUMN "price" numeric;
+  ALTER TABLE "clinics" ADD COLUMN "covered" boolean;`)
+}
+
+export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TABLE "clinics" DROP COLUMN "price";
+  ALTER TABLE "clinics" DROP COLUMN "covered";`)
+}
