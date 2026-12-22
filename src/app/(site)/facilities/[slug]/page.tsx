@@ -71,7 +71,7 @@ export default async function FacilityPage({ params }: Props) {
                 className="framed grid gap-3 p-6"
               >
                 <h3 className="text-xl">
-                  <Link href={`/clinics/${court.slug}`}>
+                  <Link href={`/courts/${court.slug}`}>
                     {court.name}
                   </Link>
                 </h3>

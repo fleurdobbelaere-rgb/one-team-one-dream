@@ -53,8 +53,8 @@ The following sitemap describes the intended website structure. The final addres
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
 | Home | / | Introduce the platform and encourage users to book a court. | Padel courts, About, Contact |
-| Padel courts | /clinics | Display courts and allow users to find a suitable court based on price and coverage. | Court details |
-| Court details | /clinics/<slug> | Display court information, facilities, available time slots and the booking form. | Facility details, Confirmation |
+| Padel courts | /courts | Display courts and allow users to find a suitable court based on price and coverage. | Court details |
+| Court details | /courts/<slug> | Display court information, facilities, available time slots and the booking form. | Facility details, Confirmation |
 | Facility details | /facilities/<slug> | Explain a facility and show the courts associated with it. | Court details |
 | About | /about | Explain the purpose of One Team One Dream. | Padel courts |
 | Contact | /contact | Provide contact information for questions about the platform. | Home |
