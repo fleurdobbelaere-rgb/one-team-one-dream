@@ -48,7 +48,7 @@ export default async function FacilitiesPage() {
       )}
 
       <div className="mt-8">
-        <Link href="/clinics">Explore our padel courts</Link>
+        <Link href="/courts">Explore our padel courts</Link>
       </div>
     </div>
   )
