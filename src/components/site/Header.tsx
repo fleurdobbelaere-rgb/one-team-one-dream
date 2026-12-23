@@ -7,7 +7,6 @@
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Bike } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -52,8 +51,26 @@ export async function Header() {
             className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
           >
             <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Bike aria-hidden="true" className="size-6" strokeWidth={2.25} />
-            </span>
+<svg
+  aria-hidden="true"
+  className="size-6"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="1.8"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+>
+  <g transform="rotate(35 12 12)">
+    <ellipse cx="12" cy="8" rx="5" ry="6" />
+    <rect x="10.5" y="14" width="3" height="8" rx="1" />
+    <circle cx="10" cy="6" r="0.5" />
+    <circle cx="14" cy="6" r="0.5" />
+    <circle cx="12" cy="9" r="0.5" />
+    <circle cx="10" cy="11" r="0.5" />
+    <circle cx="14" cy="11" r="0.5" />
+  </g>
+</svg>            </span>
             {SITE_NAME}
           </Link>
           {/* A sixth menu link only while the optional members' area is on: "My bookings" for a member

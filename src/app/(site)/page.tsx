@@ -1,4 +1,4 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
+// The home page. It shows what a// The home page. It shows what a user comes to do: book a padel court. Everything on it comes from user comes to do: book the repair clinic. Everything on it comes from
 // the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
@@ -17,8 +17,7 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const HOME_IMAGE = 'workshop-tools'
-
+const HOME_IMAGE = 'padel-club'
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
@@ -54,7 +53,7 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-<p className="font-semibold">Sports courts will be available for booking soon.</p>              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+<p className="font-semibold">Padel courts will be available for booking soon.</p>              <p>Once courts are available, you can book your next padel session here.</p>
             </>
           )}
         </div>
