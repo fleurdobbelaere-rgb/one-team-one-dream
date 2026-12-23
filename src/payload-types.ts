@@ -223,7 +223,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example padel-court-1. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -253,7 +253,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example padel-court-1. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -297,7 +297,7 @@ export interface Facility {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example padel-court-1. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description: string;
@@ -318,7 +318,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * Number of bookings allowed for this time slot. Use 1 for an exclusive padel court reservation.
    */
   places: number;
   label?: string | null;
@@ -337,7 +337,7 @@ export interface TimeSlot {
 export interface Booking {
   id: number;
   /**
-   * The clinic time slot this booking is for.
+   * The padel court time slot this booking is for.
    */
   timeSlot: number | TimeSlot;
   name: string;

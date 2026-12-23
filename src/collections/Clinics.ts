@@ -1,11 +1,16 @@
+
 import type { CollectionConfig } from 'payload'
 import { publicContent } from '../access'
 import { checkUniqueSlug, preventDependentDeletion } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
+// A padel court: its opening hours, price and facilities.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
+  labels: {
+    singular: 'Court',
+    plural: 'Courts',
+  },
   admin: {
     useAsTitle: 'name',
   },
@@ -16,7 +21,7 @@ export const Clinics: CollectionConfig = {
       preventDependentDeletion(
         'timeSlots',
         'clinic',
-        'This clinic still has time slots. Open Time Slots and move each one to another clinic or delete it (move or delete a slot\'s bookings first). Then delete the clinic.',
+        'This court still has time slots. Open Time Slots and move each one to another court or delete it (move or delete a slot\'s bookings first). Then delete the court.',
       ),
     ],
   },
@@ -45,7 +50,6 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
     {
       name: 'price',
       type: 'number',
@@ -62,16 +66,14 @@ export const Clinics: CollectionConfig = {
       },
     },
     {
-  name: 'facilities',
-  type: 'relationship',
-  relationTo: 'facilities',
-  hasMany: true,
-  admin: {
-    description: 'Select the facilities available at this padel court.',
-  },
-},
-    // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
-    // once, in each time slot's "clinic" field.
+      name: 'facilities',
+      type: 'relationship',
+      relationTo: 'facilities',
+      hasMany: true,
+      admin: {
+        description: 'Select the facilities available at this padel court.',
+      },
+    },
     {
       name: 'timeSlots',
       type: 'join',
