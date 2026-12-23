@@ -2,12 +2,11 @@
 // its date and time and how many places are left. A full slot stays in the list, so the user sees it
 // exists, but it cannot be chosen, and it says "Full" in words (not only in a colour).
 //
-// How it shows the slots: `slots.map(...)` makes one list item per slot. Any list of records is shown
+// How it shows the slots: slots.map(...) makes one list item per slot. Any list of records is shown
 // on a page this same way.
 //
 // What to change for your own site: the legend ("Choose a time") and the name of what is booked.
 import { FieldError } from '@/components/site/FieldError'
-import { placesLabel } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 // One time slot as the form needs it: worked out on the clinic page, from the slot and its bookings.
@@ -63,7 +62,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                 />
                 <span className="grid">
                   <span className="font-semibold">{slot.label}</span>
-                  <span className={full ? 'font-semibold' : 'text-ink-soft'}>{placesLabel(slot.placesLeft)}</span>
+                  <span className={full ? 'font-semibold' : 'text-ink-soft'}>{full ? 'Court booked' : 'Court available'}</span>
                 </span>
               </label>
             </li>
