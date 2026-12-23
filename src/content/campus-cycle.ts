@@ -1,9 +1,8 @@
 // The facts of the example site. When you turn the starter into your own project, this file and the
 // seed are where the example content lives.
 //
-// One Team One Dream is a made-up bicycle repair service at a college. Every fact here comes from the
-// course's One Team One Dream fact sheet, so the site, the lessons and the exercises all tell the same story.
-//
+// One Team One Dream is an educational padel court booking website.
+// Users can explore courts, view facilities and book available time slots.
 // The seed (src/seed/seed.ts) copies these facts into the database ONCE per database: after its first
 // complete run it notes in the database that the example was added, and every later run, on each
 // deploy too, adds nothing. From then on the records live in the database, editors change them in
@@ -24,7 +23,7 @@
 export const SITE_NAME = 'One Team One Dream'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
-// (such as "Repair clinic") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
+// (such as "Padel courts") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
 // what the page is and which site it belongs to. Used by src/app/(site)/layout.tsx.
 export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 
@@ -33,7 +32,7 @@ export const CAMPUS_CYCLE = {
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
   place: 'Eksterenberg 20 Affligem, Belgium',
   email: 'oneteamonedream@example.com',
-  pricingRule: 'Tools, a tutor and standard parts are included. Bring your own parts and pay EUR 5 less per bicycle.',
+  pricingRule: 'Booking prices vary by court. Check the court details for the price per booking. Racket rental is optional.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
   // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
   // four 30-minute slots, two bicycles per slot.

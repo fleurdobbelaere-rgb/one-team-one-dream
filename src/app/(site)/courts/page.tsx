@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The repair clinic's list page, where the menu's "Padel courts" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -14,11 +14,10 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
-
+const CLINIC_IMAGE = 'padel-court'
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the One Team One Dream repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Padel courts',
+  description: 'Explore our padel courts and book an available time slot at One Team One Dream.',
 }
 
 export default async function ClinicsPage() {
@@ -36,7 +35,7 @@ export default async function ClinicsPage() {
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">Sports courts will be available for booking soon.</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+          <p>Once courts are available, you can book a time slot on this page.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">

@@ -48,39 +48,36 @@ const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
 const IMAGES = [
   // The home page's picture.
   {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
+    filename: 'padel-club.jpg',
+    alt: 'Outdoor padel courts surrounded by glass walls',
   },
-  // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
+  // The padel court pages' picture.
   {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
+    filename: 'padel-court.jpg',
+    alt: 'Aerial view of two blue outdoor padel courts next to a clubhouse',
   },
 ] as const
 
 // Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
 // the licence, with links where that is possible. The about page ends with these lines (the same facts
 // as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-}
 const CC_BY_SA_4 = {
   licence: 'CC BY-SA 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 }
+
 const PHOTO_CREDITS = [
   {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
+    title: 'University of Cambridge Padel Courts.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Padel_Courts.jpg',
+    photographer: 'OCHAPPS',
     ...CC_BY_SA_4,
   },
   {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
+    title: 'Club Kingswood Padel.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Club_Kingswood_Padel.jpg',
+    photographer: 'OCHAPPS',
+    ...CC_BY_SA_4,
   },
 ]
 
@@ -91,8 +88,7 @@ export const PAGES = [
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
     // says "The repair clinic opens soon".
     intro:
-      'Padel for everyone. See which courts are free, choose a time and book in a minute.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
+'Padel for everyone. Explore our courts, choose an available time slot and book your next game.',    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
     // rule from the Site facts global.
   },
   {
@@ -104,11 +100,10 @@ export const PAGES = [
         paragraph:
           'We are a padel club that wants booking to be easy. Pick a court, pick a time and play.',
       },
-      { heading: 'Checks and repairs' },
+      { heading: 'Booking a padel court' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
-      },
+paragraph: 'Explore our padel courts, check the available facilities and choose a time slot. You can also rent up to four rackets when making your booking.',      },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
       { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
@@ -127,8 +122,7 @@ export const PAGES = [
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
-    // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
+intro: 'Questions about our padel courts, facilities or bookings? Find our contact details below.',    // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
     body: richText([
       { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
       {

@@ -240,7 +240,7 @@ describe('the public pages', () => {
     expect(header).toContain('aria-label="Main"')
     expect(header).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/about"|<a[^>]*href="\/about"[^>]*aria-current="page"/)
     expect(header.match(/aria-current=/g)).toHaveLength(1)
-    // The repair clinic's own pages count as being in the "Repair clinic" part of the site.
+    // The repair clinic's own pages count as being in the "Padel courts" part of the site.
     where.pathname = '/courts/saturday-repair-clinic'
     const inClinic = html(await Header())
     expect(inClinic).toMatch(/<a[^>]*href="\/courts"[^>]*aria-current="true"|<a[^>]*aria-current="true"[^>]*href="\/courts"/)
