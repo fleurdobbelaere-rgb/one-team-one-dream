@@ -8,6 +8,7 @@ import * as migration_20261221_190659_remove_example from './20261221_190659_rem
 import * as migration_20261222_123124_court_fields from './20261222_123124_court_fields';
 import * as migration_20261222_131005_add_facilities from './20261222_131005_add_facilities';
 import * as migration_20261222_133213_court_facilities from './20261222_133213_court_facilities';
+import * as migration_20261222_164602_racket_rental from './20261222_164602_racket_rental';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261222_133213_court_facilities.up,
     down: migration_20261222_133213_court_facilities.down,
-    name: '20261222_133213_court_facilities'
+    name: '20261222_133213_court_facilities',
+  },
+  {
+    up: migration_20261222_164602_racket_rental.up,
+    down: migration_20261222_164602_racket_rental.down,
+    name: '20261222_164602_racket_rental'
   },
 ];
