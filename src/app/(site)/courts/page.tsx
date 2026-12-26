@@ -1,50 +1,89 @@
-// The repair clinic's list page, where the menu's "Padel courts" link goes. It lists every clinic
-// with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
-// explains what the clinic will be, instead of showing an empty page.
+// The courts, /courts, with a filter in the address: /courts?facility=upright-piano lists only the courts
+// that have that facility. The filter is a plain form that sends with GET, so it works without
+// JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
+// The page's picture, from the media library: put a part of its file name here.
+const COURTS_IMAGE = 'padel-club'
 
-// The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
-// in /admin and put its file name here.
-const CLINIC_IMAGE = 'padel-court'
 export const metadata: Metadata = {
-  title: 'Padel courts',
-  description: 'Explore our padel courts and book an available time slot at One Team One Dream.',
+  title: 'Courts',
+  description: 'The padel courts of One Team One Dream, with the facilities of each one.',
 }
 
-export default async function ClinicsPage() {
+// The address's ?facility=... (Next.js passes it; a test may call the page without it).
+type Props = { searchParams?: Promise<{ facility?: string }> }
+
+export default async function CourtsPage({ searchParams }: Props = {}) {
+  const { facility = '' } = (await searchParams) ?? {}
   const payload = await getPayload({ config })
-  // Newest first: the clinic added last is usually the one that is on now.
-  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
+  // The choices for the filter, and the one chosen (none when the address names no known facility).
+  const choices = (await payload.find({ collection: 'facilities', sort: 'name', depth: 0, limit: 100 })).docs
+  const chosen = choices.find((item) => item.slug === facility)
+  const courts = (
+    await payload.find({
+      collection: 'clinics',
+      where: chosen ? { facilities: { in: [chosen.id] } } : {},
+      sort: 'name',
+      depth: 0,
+      limit: 100,
+    })
+  ).docs
+    const picture = (await payload.find({ collection: 'media', where: { filename: { contains: COURTS_IMAGE } }, limit: 1 })).docs[0]
 
   return (
-    <div className="pb-6">
-<PageTitle
-  title="Sports courts"
-  image={imageFrom(picture)}
-/>
-      {clinics.length === 0 ? (
+    <div className="grid gap-block pb-6">
+      <PageTitle title="Courts" intro="Choose a court, then book a time slot on its page." image={imageFrom(picture)} />
+
+      <form method="get" className="flex flex-wrap items-end gap-3">
+        <div className="grid gap-2">
+          <Label htmlFor="facility">Facility</Label>
+          <NativeSelect id="facility" name="facility" defaultValue={chosen?.slug ?? ''}>
+            <NativeSelectOption value="">Any facility</NativeSelectOption>
+            {choices.map((item) => (
+              <NativeSelectOption key={item.id} value={item.slug}>
+                {item.name}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+        <Button type="submit">Show courts</Button>
+      </form>
+
+      {/* role="status": a screen reader reads out how many courts the filter left. */}
+      <p role="status" className="font-semibold">
+        {chosen ? `Courts with ${chosen.name}: ${courts.length}` : `All courts: ${courts.length}`}
+      </p>
+
+      {courts.length === 0 && !chosen ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">Sports courts will be available for booking soon.</p>
-          <p>Once courts are available, you can book a time slot on this page.</p>
+          <p className="font-heading text-xl font-extrabold">The courts open soon</p>
+          <p>When they open, you can book a time slot on this page for your group.</p>
+        </Notice>
+      ) : courts.length === 0 ? (
+        <Notice tone="warning" label="No court" className="max-w-3xl">
+          <p>No court matches this filter.</p>
+          <ButtonLink href="/courts" variant="secondary" className="mt-2 w-fit">Show all courts</ButtonLink>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
-          {clinics.map((clinic) => (
-            <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/courts/${clinic.slug}`} accent="coral" headingLevel="h2">
-                <p className="font-semibold">{formatWhen(clinic)}</p>
-                <p>{clinic.summary}</p>
-                <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+          {courts.map((court) => (
+            <li key={court.id} className="grid">
+              <FramedCard title={court.name} href={`/courts/${court.slug}`} accent="coral" headingLevel="h2">
+                <p className="font-semibold">{formatWhen(court)}</p>
+                <p>{court.summary}</p>
+                <ButtonLink href={`/courts/${court.slug}`} className="w-fit">Book a time slot</ButtonLink>
               </FramedCard>
             </li>
           ))}
