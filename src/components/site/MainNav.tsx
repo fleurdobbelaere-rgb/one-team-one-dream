@@ -19,6 +19,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/courts', label: 'Padel courts' },
   { href: '/facilities', label: 'Facilities' },
+  { href: '/opening-hours', label: 'Opening hours' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
