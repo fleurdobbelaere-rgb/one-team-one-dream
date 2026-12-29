@@ -25,8 +25,8 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Which integration should we add to the site, and why?
+- **The need or requirement behind it:** Players pay at the club, because the site takes no payments (see the brief, Constraints). A player who has booked a court must be able to find the club, so the Contact page has to show where it is. This is requirement R13 in docs/requirements.md.
 
 ## Options considered
 
@@ -52,8 +52,8 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | The place is shown as text on the Contact page. | It costs nothing and no data leaves the site, but players must look up the route themselves. |
+| A map from OpenStreetMap | A map with a marker on the Contact page, so players see where the club is at a glance. | No account or key. OpenStreetMap receives each user's internet address when the map loads. |
 
 ## The decision
 
@@ -70,10 +70,10 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** A map from OpenStreetMap on the Contact page, with the place also shown as text.
+- **What we installed, and where its settings are:** An OpenStreetMap embed (an iframe) and a link below it, in src/app/(site)/contact/page.tsx. The place is set in the bbox and marker numbers of the iframe src and in the link. The place as text comes from Site facts in /admin.
+- **How we checked that it does what we expected:** On 29 December 2026 I opened /contact on the live site on a laptop and on a phone: the map shows a marker on the place and the link below it opens the same place on openstreetmap.org.
+- **Who took part in the decision:** Ruben built it; the whole team agreed on the choice in the group chat.
 
 ## Why
 
@@ -88,8 +88,8 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It needs no account and no key, it is free, and it fits our constraints: free plans only and test data only. We took the embed from the Share, then HTML option on openstreetmap.org and followed the course recipe R11 (see Sources). The map shows the place at a glance, which text alone does not.
+- **What this evidence cannot tell us:** We have no data on whether players use the map. The check covers only the devices and networks named above.
 
 ## Consequences
 
@@ -103,12 +103,12 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** No account and no key. It costs no money and little time: one file changed and one sentence added to the privacy page.
+- **Who maintains it:** The team member with the developer role (see docs/handover.md).
+- **What we give up:** No route planner or directions: the map shows one marker, so players still plan their own way.
+- **How we could leave the service later:** Remove the iframe and the link from src/app/(site)/contact/page.tsx and the OpenStreetMap sentence from the privacy page in /admin. Nothing else depends on it.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** OpenStreetMap receives each user's internet address when the map loads, and our privacy page says so. In the browser tools (Application, Cookies) we saw no cookies set by openstreetmap.org, so we decided no cookie banner is needed.
+- **What happens to our site when the service is down:** The map frame stays empty, but the place is still shown as text above it on the Contact page.
 
 ## Facts read on
 
@@ -123,7 +123,7 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| docs/guides/recipes.md, R11 (OpenStreetMap on the contact page) | The embed is a plain iframe from openstreetmap.org with a text link below it; the place comes from Share, then HTML. | 29 December 2026 |
 
 ## Review when
 
@@ -136,4 +136,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+When we change the place or the Contact page, or when OpenStreetMap changes how its embed works.
