@@ -40,20 +40,20 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+ --color-ink: #0a2e2a;
+  --color-ink-soft: #4a625d;
+  --color-canvas: #fbfcf7;
+  --color-line: #d5ddd2;
+  --color-link: #0b5bd3;
+  --color-focus: #0b5bd3;
+  --color-blue-tint: #e8f0fb;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
+  --color-mint: #c8f031;
+  --color-mint-tint: #e3f7a0;
+  --color-mint-wash: #f4fcd4;
+  --color-purple: #4fb3e8;
+  --color-purple-tint: #b9e1f6;
+  --color-purple-wash: #e6f5fd;
   --color-coral: #ff6868;
   --color-coral-tint: #ffb5b5;
   --color-coral-wash: #fff0f0;
@@ -75,7 +75,7 @@
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-barlow), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
@@ -104,7 +104,7 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
+   --radius-control: 0.625rem;
   --radius-frame: 0.875rem;
   --radius-panel: 1.5rem;
   --frame-width: 2px;
