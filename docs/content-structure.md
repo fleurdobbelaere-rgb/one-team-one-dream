@@ -45,7 +45,7 @@ Supporting collections and settings include Pages, Media, Users and Site facts.
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
 | Padel courts and Time slots | One-to-many: one court can have multiple time slots, while each time slot belongs to exactly one court. |
-| Time slots and Bookings | One-to-many at collection level: each booking refers to one time slot. Capacity rules prevent bookings beyond the available capacity. Exclusive court reservations require a capacity of one. |
+| Time slots and Bookings | One-to-many at collection level: each booking refers to one time slot. Capacity rules prevent bookings beyond the available capacity. For exclusive padel court reservations, each time slot has a capacity of one, allowing a maximum of one booking. |
 | Padel courts and Facilities | Many-to-many: one court can have multiple facilities, and one facility can be associated with multiple courts. |
 
 - **Our many-to-many:** Padel courts and Facilities. Court detail pages display their associated facilities, and facility detail pages provide access to related courts. The relationship is stored on the courts using a relationship field with `hasMany` enabled and is read from the facilities using a join field. The same relationship supports filtering courts by facility.
@@ -57,7 +57,15 @@ Time slot availability is calculated from booking capacity and existing reservat
 
 The `startsAt` field stores the starting date and time. The database stores timestamps in UTC, while the website presents times in the Brussels time zone. The `label` field is virtual and provides a readable representation of the starting time.
 
-The `places` field determines how many bookings are allowed for a time slot. For exclusive padel court reservations, the capacity must be set to 1. The current technical default is 2, so the booking manager must explicitly set the capacity to 1 when creating new exclusive court time slots.
+The `places` field determines how many bookings are allowed for a time slot. For exclusive padel court reservations, the capacity must be set to 1.
+
+On 31 December 2026, the technical default was changed from 2 to 1 in `src/collections/TimeSlots.ts`. A corresponding database migration, `20261230_230501`, updates the database default without changing existing time slots or deleting booking records.
+
+The new default was verified in the live administration panel on 31 December 2026. When creating a new time slot, the Places field automatically contains the value 1.
+
+Existing time-slot capacities must be maintained separately. Administrators can still enter a higher capacity manually, so the booking manager must ensure that exclusive court reservations always use a capacity of one.
+
+Each time slot must be associated with an existing court. The booking manager is responsible for maintaining future time slots and ensuring that their starting times are consistent with the published opening hours. A one-hour reservation must not extend beyond the club's closing time.
 
 The `racketRental` field stores the optional number of rackets requested, between zero and four.
 
@@ -69,7 +77,9 @@ Booking information is private. Access is restricted to authorised editors and, 
 
 The Facilities collection was implemented in pull request #9. The many-to-many relationship was implemented in pull request #10. Optional racket rental was implemented in pull request #12. Facility-based filtering was added in pull request #18.
 
-The content model drawing represents the four main domain collections and their relationships. Automatically generated system fields and supporting collections are omitted for readability.
+The default court capacity was subsequently corrected in commit `b07865c` and merged into the main branch.
+
+The content model drawing represents the four main domain collections and their relationships. Automatically generated system fields and supporting collections are omitted for readability. The change to the default capacity does not alter the fields or relationships represented in the drawing.
 
 ## Sitemap
 
@@ -82,7 +92,7 @@ The following sitemap describes the current website structure.
 | Court details | `/courts/[slug]` | Display court information, price, facilities, time slots and the booking form. | Facility details, Booking confirmation |
 | Facilities | `/facilities` | Provide an overview of available club facilities. | Facility details |
 | Facility details | `/facilities/[slug]` | Explain a facility and display its associated courts. | Court details |
-| Opening hours | Accessible through the main navigation | Inform visitors when the club is open. | Main navigation |
+| Opening hours | `/opening-hours` | Inform visitors when the club is open. | Main navigation |
 | About | `/about` | Explain the platform, educational purpose and photo credits. | Main navigation |
 | Contact | `/contact` | Provide contact information and an OpenStreetMap map of the location. | External map link and main navigation |
 
@@ -97,6 +107,8 @@ The sitemap contains eight main page types. Court and facility detail pages are 
 | Account and login pages | `/account` and `/account/login` |
 
 The Privacy Policy explains the collection and use of booking information, spam prevention, cookies, OpenStreetMap and Vercel Web Analytics. It also explains that the website is an educational project and that users must enter fictitious personal information.
+
+The Opening hours page address was confirmed on 31 December 2026.
 
 ## Navigation labels
 
@@ -115,46 +127,15 @@ The Privacy Policy explains the collection and use of booking information, spam 
 2. On the Padel courts page, the user reviews the available courts and selects a suitable court.
 3. On the court detail page, the user reviews the price, court type, facilities and available time slots.
 4. The user selects a time slot labelled "Court available". Time slots labelled "Court booked" cannot be selected.
-5. The user enters a fictitious name and email address.
+5. The user enters a fictitious name and an email address ending in `.example`.
 6. The user optionally enters a number between zero and four rackets to rent.
 7. The user optionally adds a note.
 8. The user submits the booking form.
 9. If required information is missing or invalid, the website displays a validation message without saving an invalid booking.
 10. After a successful reservation, the confirmation page informs the user that the booking has been saved. The reservation is stored in the Bookings collection.
 
-**Successful outcome:** The player receives confirmation of a saved reservation, and the booking manager can find the reservation in the administration panel.
+**Successful outcome:** The player receives confirmation of a saved reservation, and the booking manager can find the reservation in the administration panel. For a time slot with a capacity of one, the court is no longer available for another reservation.
 
 ### Task 2: Find a suitable padel court by its facilities
 
-**Type:** Informational.
-
-1. On the homepage, the user selects "Padel courts" in the navigation menu.
-2. On the Padel courts page, the user reviews the available courts.
-3. The user selects a preferred facility, such as Changing Rooms, using the facility filter.
-4. The court overview displays the matching courts.
-5. The selected facility is reflected in the URL, for example `/courts?facility=changing-rooms`, allowing the filtered results to be shared or revisited.
-6. The user selects a suitable court and reviews its price, court type and available facilities.
-7. The user can open an associated facility page for further information or clear the filter to return to the complete court overview.
-
-**Successful outcome:** The player identifies a court that meets their preferences and understands its price, court type and available facilities.
-
-### Verification
-
-Both user tasks were tested on the live production website on 30 December 2026 using Google Chrome on a MacBook Air.
-
-The following checks were performed:
-
-- Successful court reservation.
-- Prevention of a second reservation for an already booked time slot.
-- Clear availability labels.
-- Booking form validation.
-- Visibility of court prices and court types.
-- Facility-based filtering and filter removal.
-- Optional racket rental.
-- Mobile usability at a viewport width of 390 pixels.
-- Keyboard-only navigation.
-- Alternative text for selected court images and associated booking form labels.
-
-The homepage, court overview and Padel Court 2 were also analysed using Google PageSpeed Insights on mobile and desktop. All six performance scores were between 99 and 100.
-
-The acceptance test results and testing limitations are documented in [D2 – Requirements](requirements.md). Usability testing and the improvement based on participant feedback are documented in [D6 – Test report](test-report.md).
+**
