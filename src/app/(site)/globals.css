@@ -1,4 +1,4 @@
-/*
+/*/*
  * THE DESIGN TOKENS: every colour, font, size, space and corner of the website, in one place.
  *
  * To restyle your own site, change these values first. Every component reads them, so one change here
@@ -40,7 +40,7 @@
 
 @theme {
   /* Colour: the course palette */
- --color-ink: #0a2e2a;
+  --color-ink: #0a2e2a;
   --color-ink-soft: #4a625d;
   --color-canvas: #fbfcf7;
   --color-line: #d5ddd2;
@@ -104,11 +104,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-   --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 0.25rem;
+  --radius-frame: 0.25rem;
+  --radius-panel: 0.5rem;
   --frame-width: 2px;
-  --offset-size: 6px;
+  --offset-size: 4px;
 
   /* Focus */
   --focus-width: 3px;
