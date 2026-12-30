@@ -11,9 +11,9 @@ Written by Anaïs D.
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
 | GitHub | Source code, documentation and pull requests | fleurdobbelaere-rgb |
-| Vercel | Production website, deployments and environment settings | Project owner's Vercel account; exact account name to be confirmed |
-| Neon | Database containing courts, facilities, time slots and bookings | Database owner's account connected through Vercel; exact account name to be confirmed |
-| Vercel Blob | Website images and uploaded media | Storage owner's account connected through Vercel; exact account name to be confirmed |
+| Vercel | Production website, deployments and environment settings | Project: one-team-one-dream; owner account to be confirmed |
+| Neon | Database containing courts, facilities, time slots and bookings | Database: neon-indigo-pendant; owner account to be confirmed |
+| Vercel Blob | Website images and uploaded media | Store: oneteamonedream-site-blob; owner account to be confirmed |
 
 Passwords, API keys and database connection strings must remain in the appropriate environment settings. They must never be committed to GitHub or included in this document.
 
