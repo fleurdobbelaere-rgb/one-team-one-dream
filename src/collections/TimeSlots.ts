@@ -67,7 +67,7 @@ export const TimeSlots: CollectionConfig = {
       name: 'places',
       type: 'number',
       required: true,
-      defaultValue: 2,
+      defaultValue: 1,
       min: 1,
       validate: positiveInteger,
       admin: {

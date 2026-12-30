@@ -150,7 +150,7 @@ The tested booking and informational tasks worked on the live website. The previ
 
 No blocking usability issue was identified during the final manual checks.
 
-The booking manager must ensure that newly created time slots have a capacity of one for exclusive court reservations. The current technical default is two, which remains a configuration risk if a new time slot is created without changing its capacity.
+The booking manager must ensure that newly created time slots have a capacity of one for exclusive court reservations. On 31 December 2026, the default capacity for newly created time slots was changed from two to one in the collection configuration and database migration. Existing time slots remain unchanged and must be checked separately. Administrators must ensure that each time slot has a capacity of one for exclusive padel court reservations.
 
 The project owner should confirm that analytics data appears in the Vercel dashboard. Further accessibility and device testing should be performed before the website is used by a real organisation.
 
