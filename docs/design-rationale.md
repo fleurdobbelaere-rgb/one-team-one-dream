@@ -14,12 +14,28 @@ This document describes the implemented design, its rationale and the verificati
 
 ## Sketches
 
-- **Our sketches:** ![Phone and laptop design sketches](design-sketches.png)
+- **Our original sketches:** ![Phone and laptop design sketches](design-sketches.png)
 - **What we changed between them:** Our initial sketches prioritised the booking process. The homepage introduces the platform and provides a clear booking action. The court overview allows players to compare courts and filter them by facility. The court detail page combines court information, prices, facilities, availability and the booking form.
 
 The final implementation retains the main structure of the original sketches while introducing a distinctive sports-oriented visual identity, updated photography, facility filtering and clearer booking feedback.
 
 On smaller screens, content is arranged vertically to maintain a logical reading order and accessible interaction.
+
+### Responsive wireframes
+
+![Responsive wireframes for phone and laptop](design-wireframes.png)
+
+These AI-assisted wireframes were created retrospectively on 31 December 2026, based on screenshots of the implemented website.
+
+They illustrate three main pages at two screen widths:
+
+- Homepage: phone (390 px) and laptop (1100 px).
+- Padel courts: phone (390 px) and laptop (1100 px).
+- Court details and booking: phone (390 px) and laptop (1100 px).
+
+The wireframes illustrate the visual hierarchy, responsive layout and main user interactions. On smaller screens, content is arranged vertically, while wider screens allow related elements to appear side by side.
+
+The original design sketches are retained as evidence of our initial design process. The additional wireframes are simplified retrospective illustrations, not exact reproductions of every interface element.
 
 ## Palette and type
 
