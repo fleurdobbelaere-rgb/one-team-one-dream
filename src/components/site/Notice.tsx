@@ -28,7 +28,7 @@ type NoticeProps = {
   children: ReactNode
 }
 
-export function Notice({ tone = 'info', label, role, className, children }: NoticeProps) {
+export function Notice({ tone = 'info', label, role = tone === 'error' ? 'alert' : undefined, className, children }: NoticeProps) {
   return (
     <Alert tone={tone} role={role} className={className}>
       <AlertTitle>{label ?? LABELS[tone]}</AlertTitle>
